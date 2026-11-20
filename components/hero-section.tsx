@@ -6,6 +6,7 @@ import { OrbitControls, useGLTF } from "@react-three/drei"
 import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { ClientOnly } from "./client-only"
+import { site } from "@/lib/site"
 
 function Room({ rotation, zoom }: { rotation: number, zoom: number }) {
   const { scene } = useGLTF("/gioRoomLight.glb")
@@ -62,7 +63,12 @@ export function HeroSection() {
             Giannico
           </h1>
 
-          <div className="flex justify-center lg:justify-start">
+          <div className="space-y-4 max-w-xl mx-auto lg:mx-0" style={{ fontFamily: "var(--font-ibm-plex-sans)" }}>
+            <p className="text-xl md:text-2xl font-medium text-black">{site.role}</p>
+            <p className="text-base md:text-lg text-neutral-600 leading-relaxed">{site.pitch}</p>
+          </div>
+
+          <div className="flex flex-wrap justify-center lg:justify-start gap-4">
             <Link href="/projects">
               <Button
                 className="bg-accent-pink text-dark-purple hover:bg-dark-purple hover:text-white px-8 py-6 text-sm font-medium"
@@ -71,10 +77,19 @@ export function HeroSection() {
                 VIEW MY WORK
               </Button>
             </Link>
+            <a href={`mailto:${site.email}`}>
+              <Button
+                variant="outline"
+                className="border-black text-black hover:bg-black hover:text-white bg-transparent px-8 py-6 text-sm font-medium"
+                style={{ fontFamily: "var(--font-ibm-plex-sans)" }}
+              >
+                GET IN TOUCH
+              </Button>
+            </a>
           </div>
         </div>
 
-  <div className="w-full lg:flex-1 max-w-2xl h-[600px] sm:h-96 md:h-96 lg:h-[500px] hero-3d-container pointer-events-none md:pointer-events-auto">
+  <div className="w-full lg:flex-1 max-w-2xl h-72 sm:h-96 md:h-96 lg:h-[500px] hero-3d-container pointer-events-none md:pointer-events-auto">
           <ClientOnly fallback={
             <div className="w-full h-full bg-neutral-100 rounded-lg flex items-center justify-center">
               <div className="text-neutral-500 text-sm">Loading 3D Room...</div>

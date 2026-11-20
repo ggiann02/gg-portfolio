@@ -5,6 +5,7 @@ import "./globals.css"
 import ScrollToTop from "@/components/scroll-to-top"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { site } from "@/lib/site"
 
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -14,9 +15,8 @@ const ibmPlexSans = IBM_Plex_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "Giorgia Giannico - Portfolio",
-  description: "Designer crafting beautiful and functional digital experiences",
-  generator: "v0.app",
+  title: `${site.name} — ${site.role}`,
+  description: site.pitch,
   icons: {
     icon: "/images/logo-white.png",
     shortcut: "/images/logo-white.png",

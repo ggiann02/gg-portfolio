@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Mail, Github } from "lucide-react"
+import { site } from "@/lib/site"
 
 export function Header() {
   const pathname = usePathname()
@@ -52,7 +53,7 @@ export function Header() {
             PROJECTS
           </Link>
           <a
-            href="#contact"
+            href={`mailto:${site.email}`}
             className="text-sm font-medium text-gray-600 hover:text-black transition-colors"
             style={{ fontFamily: "var(--font-ibm-plex-sans)" }}
           >
@@ -64,7 +65,19 @@ export function Header() {
         <div className="hidden md:flex items-center gap-4">
           <div className="flex items-center gap-3">
             <a
-              href="https://www.linkedin.com/in/giorgia-giannico-1599a8193/"
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-gray-600 hover:text-black transition-colors"
+            >
+              <Github size={20} />
+            </a>
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="text-gray-600 hover:text-black transition-colors"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -131,7 +144,7 @@ export function Header() {
               PROJECTS
             </Link>
             <a
-              href="#contact"
+              href={`mailto:${site.email}`}
               onClick={closeMenu}
               className="text-sm font-medium text-gray-600 hover:text-black transition-colors"
               style={{ fontFamily: "var(--font-ibm-plex-sans)" }}
@@ -142,7 +155,9 @@ export function Header() {
             {/* Mobile Social Links */}
             <div className="pt-4 border-t border-gray-200">
               <a
-                href="https://www.linkedin.com/in/giorgia-giannico-1599a8193/"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={closeMenu}
                 className="flex items-center gap-3 text-gray-600 hover:text-black transition-colors"
               >
@@ -151,6 +166,28 @@ export function Header() {
                 </svg>
                 <span className="text-sm font-medium" style={{ fontFamily: "var(--font-ibm-plex-sans)" }}>
                   LinkedIn
+                </span>
+              </a>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="flex items-center gap-3 mt-4 text-gray-600 hover:text-black transition-colors"
+              >
+                <Github size={20} />
+                <span className="text-sm font-medium" style={{ fontFamily: "var(--font-ibm-plex-sans)" }}>
+                  GitHub
+                </span>
+              </a>
+              <a
+                href={`mailto:${site.email}`}
+                onClick={closeMenu}
+                className="flex items-center gap-3 mt-4 text-gray-600 hover:text-black transition-colors"
+              >
+                <Mail size={20} />
+                <span className="text-sm font-medium" style={{ fontFamily: "var(--font-ibm-plex-sans)" }}>
+                  {site.email}
                 </span>
               </a>
             </div>

@@ -9,7 +9,7 @@ export default function ResumePage() {
       <div className="flex justify-end px-6 py-4 md:px-12 border-b">
         <a
           href="/Giorgia_Giannico_CV_2026.pdf"
-          download="Giorgia_Giannico_CV_2026.pdf.pdf"
+          download="Giorgia_Giannico_CV_2026.pdf"
           target="_blank"
           rel="noopener noreferrer"
         >

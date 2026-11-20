@@ -7,9 +7,11 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react"
 interface ImageCarouselProps {
   images: string[]
   projectTitle: string
+  /** Section heading. Defaults to "Project Gallery"; pass null to hide it. */
+  heading?: string | null
 }
 
-export default function ImageCarousel({ images, projectTitle }: ImageCarouselProps) {
+export default function ImageCarousel({ images, projectTitle, heading = "Project Gallery" }: ImageCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -34,8 +36,8 @@ export default function ImageCarousel({ images, projectTitle }: ImageCarouselPro
 
   return (
     <>
-      <div className="mb-12">
-        <h2 className="font-martian text-2xl font-bold text-black mb-6">Project Gallery</h2>
+      <div className={heading === null ? "" : "mb-12"}>
+        {heading !== null && <h2 className="font-martian text-2xl font-bold text-black mb-6">{heading}</h2>}
 
         {/* Main Carousel */}
         <div className="relative">

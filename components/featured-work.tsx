@@ -12,6 +12,7 @@ export default function FeaturedWork() {
 
   // Define featured project IDs
   const featuredIds = [
+    "ulam00",
     "orchestrator",
     "portfolio-website",
     "goodpath-refresh",

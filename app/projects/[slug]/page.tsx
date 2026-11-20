@@ -5,11 +5,14 @@ import { ArrowLeft, ArrowRight, Calendar, Tag } from "lucide-react"
 import { getProjectBySlug, getNextProject, getPreviousProject } from "@/lib/projects-data"
 import ImageCarousel from "@/components/image-carousel"
 import { ClientOnly } from "@/components/client-only"
+import { ProjectBlocks } from "@/components/project-blocks"
+import BackButton from "@/components/back-button"
+import { site } from "@/lib/site"
 
 interface ProjectPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -22,14 +25,82 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const navigation = (
+    <>
+        {/* Project Navigation */}
+        <div className="border-t border-neutral-200 pt-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            {/* Previous Project */}
+            <div className="flex justify-start">
+              {previousProject ? (
+                <Link
+                  href={`/projects/${previousProject.id}`}
+                  className="group flex items-center gap-3 font-ibm text-neutral-600 hover:text-black transition-colors"
+                >
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                  <div className="text-left">
+                    <p className="text-xs text-neutral-400 uppercase tracking-wide">Previous</p>
+                    <p className="font-medium">{previousProject.title}</p>
+                  </div>
+                </Link>
+              ) : (
+                <div></div>
+              )}
+            </div>
+
+            {/* Center CTA */}
+            <div className="text-center">
+              <p className="font-ibm text-sm text-neutral-500 mb-2">Interested in working together?</p>
+              <a href={`mailto:${site.email}`} className="font-ibm font-medium text-black hover:underline">
+                Get in touch
+              </a>
+            </div>
+
+            {/* Next Project */}
+            <div className="flex justify-end">
+              {nextProject ? (
+                <Link
+                  href={`/projects/${nextProject.id}`}
+                  className="group flex items-center gap-3 font-ibm text-neutral-600 hover:text-black transition-colors"
+                >
+                  <div className="text-right">
+                    <p className="text-xs text-neutral-400 uppercase tracking-wide">Next</p>
+                    <p className="font-medium">{nextProject.title}</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              ) : (
+                <div></div>
+              )}
+            </div>
+          </div>
+
+          {/* All Projects Link */}
+          <div className="text-center mt-8 pt-8 border-t border-neutral-100">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 font-ibm text-neutral-600 hover:text-black transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              View All Projects
+            </Link>
+          </div>
+        </div>
+    </>
+  )
+
   return (
     <div className="min-h-screen bg-neutral-50 project-page">
       {/* Project Banner (no image) */}
       <div className="w-full pb-12">
-        <div className="px-6 md:px-8 pt-10">
+        <div className="px-6 md:px-8 pt-8">
+          <BackButton />
           <h1 className="font-martian text-3xl md:text-5xl lg:text-6xl font-bold mb-2">
             {project.title}
           </h1>
+          {project.blocks && (
+            <p className="font-ibm text-lg md:text-xl text-neutral-600 max-w-3xl mt-4 mb-5">{project.description}</p>
+          )}
           <div className="flex items-center gap-4">
             <span className="font-ibm text-sm text-black/90 bg-black/5 px-3 py-1 rounded-full">
               {project.category}
@@ -42,6 +113,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </div>
 
+      {project.blocks ? (
+        <>
+          <ProjectBlocks project={project} />
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-6 pb-20">
+            {navigation}
+          </div>
+        </>
+      ) : (
+        <>
       {/* If embedCode exists, show only the embed (for games) */}
       {project.embedCode ? (
         <div className="flex justify-center items-center w-full my-12">
@@ -210,66 +290,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </ClientOnly>
         )}
 
-        {/* Project Navigation */}
-        <div className="border-t border-neutral-200 pt-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-            {/* Previous Project */}
-            <div className="flex justify-start">
-              {previousProject ? (
-                <Link
-                  href={`/projects/${previousProject.id}`}
-                  className="group flex items-center gap-3 font-ibm text-neutral-600 hover:text-black transition-colors"
-                >
-                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                  <div className="text-left">
-                    <p className="text-xs text-neutral-400 uppercase tracking-wide">Previous</p>
-                    <p className="font-medium">{previousProject.title}</p>
-                  </div>
-                </Link>
-              ) : (
-                <div></div>
-              )}
-            </div>
-
-            {/* Center CTA */}
-            <div className="text-center">
-              <p className="font-ibm text-sm text-neutral-500 mb-2">Interested in working together?</p>
-              <Link href="#" className="font-ibm font-medium text-black hover:underline">
-                Get in touch
-              </Link>
-            </div>
-
-            {/* Next Project */}
-            <div className="flex justify-end">
-              {nextProject ? (
-                <Link
-                  href={`/projects/${nextProject.id}`}
-                  className="group flex items-center gap-3 font-ibm text-neutral-600 hover:text-black transition-colors"
-                >
-                  <div className="text-right">
-                    <p className="text-xs text-neutral-400 uppercase tracking-wide">Next</p>
-                    <p className="font-medium">{nextProject.title}</p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              ) : (
-                <div></div>
-              )}
-            </div>
-          </div>
-
-          {/* All Projects Link */}
-          <div className="text-center mt-8 pt-8 border-t border-neutral-100">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 font-ibm text-neutral-600 hover:text-black transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              View All Projects
-            </Link>
-          </div>
-        </div>
+        {navigation}
       </div>
+        </>
+      )}
     </div>
   )
 }
@@ -285,7 +309,8 @@ export async function generateStaticParams() {
 
 // Generate metadata for each project
 export async function generateMetadata({ params }: ProjectPageProps) {
-  const project = getProjectBySlug(params.slug)
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
 
   if (!project) {
     return {
