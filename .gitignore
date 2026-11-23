@@ -25,3 +25,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# full-size originals and unused media, kept locally but not deployed
+/originals/

@@ -1,6 +1,6 @@
 "use client";
 
-import { projectsData } from "@/lib/projects-data";
+import { getProject, type ProjectMeta } from "@/lib/projects";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import ReactSimplyCarousel from "react-simply-carousel";
@@ -11,14 +11,17 @@ export default function FeaturedWork() {
   const [isUserInteracting, setIsUserInteracting] = useState(false);
 
   // Define featured project IDs
+  // Featured projects, shown in this order
   const featuredIds = [
-    "ulam00",
     "orchestrator",
-    "portfolio-website",
+    "bfriend",
     "goodpath-refresh",
+    "ulam00",
     "radio-towers",
   ];
-  const featuredProjects = projectsData.filter(p => featuredIds.includes(p.id));
+  const featuredProjects = featuredIds
+    .map((id) => getProject(id))
+    .filter((p): p is ProjectMeta => Boolean(p));
 
   // Ensure component only renders after hydration
   useEffect(() => {
