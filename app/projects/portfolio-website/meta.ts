@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "This Website",
   category: "Frontend",
   description: "A personal portfolio website to showcase my projects and skills",
-  image: "/images/Portfolio/Portfolio.png",
+  image: "/images/thumbnails/portfolio-website.webp",
   year: "2026",
   skills: ["Next.js", "Tailwind CSS", "Figma"],
 }

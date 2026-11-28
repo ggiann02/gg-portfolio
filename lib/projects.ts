@@ -15,6 +15,7 @@ import { meta as shelfOfTime } from "@/app/projects/shelf-of-time/meta"
 import { meta as eatTheMetaballs } from "@/app/projects/eat-the-metaballs/meta"
 import { meta as uiUxCaseStudy } from "@/app/projects/ui-ux-case-study/meta"
 import { meta as bfriend } from "@/app/projects/bfriend/meta"
+import { meta as lapse } from "@/app/projects/lapse/meta"
 import { meta as birbaAndTheFly } from "@/app/projects/birba-and-the-fly/meta"
 import { meta as ulam00 } from "@/app/projects/ulam00/meta"
 import { meta as radioTowers } from "@/app/projects/radio-towers/meta"
@@ -50,6 +51,7 @@ export interface ProjectMeta {
 /** Every project. Art & Experiments appear in this order. */
 export const projects: ProjectMeta[] = [
   orchestrator,
+  lapse,
   portfolioWebsite,
   goodpathRefresh,
   fridgeMagnets,
@@ -83,6 +85,7 @@ export const projects: ProjectMeta[] = [
  */
 export const productProjectIds = [
   "orchestrator",
+  "lapse",
   "bfriend",
   "goodpath-refresh",
   "ui-ux-case-study",

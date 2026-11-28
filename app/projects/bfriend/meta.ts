@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "BFriend",
   category: "UX Design",
   description: "An app prototype that borrows from dating apps to help people find local events, and the people going to them.",
-  image: "/images/BFriend/BFriend.webp",
+  image: "/images/thumbnails/bfriend.webp",
   year: "2026",
   skills: ["Figma", "Paper Prototyping", "Prototyping", "UI Design", "UX Design", "Mobile Design"],
 }

@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "UI/UX Case Study",
   category: "UX Design",
   description: "Comprehensive user experience design and interface optimization project.",
-  image: "/images/ux/remodel5.png",
+  image: "/images/thumbnails/tufts.webp",
   year: "2024",
   skills: [
     "User Research",

@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "Radio Towers",
   category: "Games",
   description: "A Unity2D game about a child stranded after a hurricane.",
-  image: "/images/radioTowers/radio1.webp",
+  image: "/images/thumbnails/radio-towers.webp",
   year: "2026",
   skills: ["3D Modeling", "Environment Design", "Character Design", "Texture Mapping", "Game Development"],
   liveUrl: "https://radiotowers23.itch.io/radio-towers",

@@ -21,13 +21,14 @@ const laptop = {
 }
 
 const phone = {
-  href: "/projects/bfriend",
-  label: "BFriend",
+  href: "/projects/lapse",
+  label: "Lapse · Checkout.com",
   screens: [
-    { src: "/images/BFriend/Home Screen.webp", alt: "BFriend event card" },
-    { src: "/images/BFriend/Event Accept.png", alt: "BFriend accepting an event" },
-    { src: "/images/BFriend/Group Chat w Keyboard.png", alt: "BFriend group chat" },
-    { src: "/images/BFriend/Event List.png", alt: "BFriend list of events" },
+    { src: "/images/Lapse/01-notification.webp", alt: "Lapse notification: Still want Netflix?" },
+    { src: "/images/Lapse/03-usage.webp", alt: "Lapse showing Netflix usage history" },
+    { src: "/images/Lapse/05-savings.webp", alt: "Lapse explaining how much cancelling would save" },
+    { src: "/images/Lapse/08-confirm-cancel.webp", alt: "Lapse asking the user to confirm cancellation" },
+    { src: "/images/Lapse/10-cancelled.webp", alt: "Lapse confirming the cancellation" },
   ],
 }
 
@@ -117,7 +118,10 @@ export default function HeroDevices() {
               <Screens screens={phone.screens} active={phoneIndex} fit="object-cover object-top" />
             </div>
           </div>
-          <Label>{phone.label}</Label>
+          {/* one line, anchored to the phone's right edge */}
+          <div className="flex justify-end whitespace-nowrap">
+            <Label>{phone.label}</Label>
+          </div>
         </Link>
       </div>
     </div>

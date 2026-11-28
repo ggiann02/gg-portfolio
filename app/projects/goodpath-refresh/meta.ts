@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "Goodpath Website Refresh",
   category: "Frontend",
   description: "A website redesign project for Goodpath",
-  image: "/images/goodpath/Goodpath.webp",
+  image: "/images/thumbnails/goodpath.webp",
   year: "2025",
   skills: ["React Native", "CSS Tailwind", "Figma"],
   liveUrl: "https://goodpath.com",

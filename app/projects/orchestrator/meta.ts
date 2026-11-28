@@ -6,7 +6,7 @@ export const meta: ProjectMeta = {
   title: "Orchestrator",
   category: "Product Design & Frontend",
   description: "Boosha AI's AI-powered investment platform matching client needs with market trends.",
-  image: "/images/Orchestrator/Orchestrator.png",
+  image: "/images/thumbnails/orchestrator.webp",
   year: "2026",
   skills: ["Product Design", "UI Design", "UX Design", "Fintech", "Figma", "Design Systems"],
 }

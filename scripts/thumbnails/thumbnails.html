@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+  PROJECT THUMBNAILS — one 1600×1000 design per project, each in its own <section id="…">.
+  render.mjs screenshots each section to public/images/thumbnails/<id>.webp.
+  Image paths are relative to /public (the renderer serves that folder).
+
+  Three styles, mixed on purpose so the grid doesn't look templated:
+    "crop"     – zoomed-in pieces of the real UI on a flat brand colour
+    "phone"    – one big phone (or laptop) bleeding off the edge, on a bold brand colour
+    "headline" – a short line in the heading font next to the product
+    "spread"   – several full screens in browser windows, fanned out, to show the whole system
+  <div class="crop" data-src data-w data-x data-y data-cw data-ch style="left;top;width">
+    shows the rectangle (x, y, cw × ch) of an image whose full width is data-w px, scaled to the box width.
+-->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Clash; src: url(fonts/ClashDisplay-Semibold.ttf); }
+* { box-sizing: border-box; margin: 0 }
+html, body { width: 1600px; height: 1000px; overflow: hidden; background: #fff }
+section { position: relative; width: 1600px; height: 1000px; overflow: hidden; display: none }
+section.show { display: block }
+
+.crop { position: absolute; overflow: hidden; border-radius: 30px; background: #fff; box-shadow: 0 40px 80px rgba(0,0,0,.22) }
+.crop img { position: absolute; display: block; max-width: none }
+
+.phone { position: absolute; border-radius: 74px; background: #0d0d10; padding: 16px; box-shadow: 0 40px 80px rgba(40,30,70,.25) }
+.phone .s { width: 100%; height: 100%; border-radius: 60px; overflow: hidden; background: #fff }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block }
+
+.laptop { position: absolute; filter: drop-shadow(0 40px 60px rgba(40,30,70,.22)) }
+.laptop .lid { background: #16161a; border-radius: 28px 28px 0 0; padding: 24px 24px 32px }
+.laptop .screen { aspect-ratio: 16/10; overflow: hidden; border-radius: 4px; background: #fff }
+.laptop .screen img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block }
+.laptop .base { height: 28px; margin: 0 -80px; border-radius: 0 0 30px 30px; background: linear-gradient(#e3e3e8, #b3b3ba); position: relative }
+.laptop .base::after { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 200px; height: 11px; border-radius: 0 0 12px 12px; background: #a0a0a8 }
+
+/* browser windows for "spread" */
+.win { position: absolute; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(40,30,70,.18), 0 0 0 1px rgba(40,30,70,.06) }
+.win .bar { height: 40px; background: #EEEEF2; display: flex; align-items: center; gap: 9px; padding: 0 18px }
+.win .bar i { width: 13px; height: 13px; border-radius: 50%; background: #D3D3DA }
+.win .bar i:nth-child(1) { background: #FF6159 } .win .bar i:nth-child(2) { background: #FFBD2E } .win .bar i:nth-child(3) { background: #28C941 }
+.win .bar span { margin-left: 18px; flex: 0 0 300px; height: 24px; border-radius: 7px; background: #fff; font: 500 14px/24px system-ui, sans-serif; color: #888; padding-left: 12px }
+.win img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: left top }
+.w-back  { left: 580px; top: 40px;  width: 900px }
+.w-mid   { left: 350px; top: 180px; width: 950px }
+.w-front { left: 120px; top: 325px; width: 1000px }
+
+.word { position: absolute; font: 600 64px Clash; display: flex; align-items: center; gap: 22px }
+
+/* ---------- Orchestrator: crop, light green ---------- */
+#orchestrator { background: radial-gradient(90% 100% at 75% 20%, #EEF8F1 0%, #DDF0E3 55%, #CCE7D5 100%) }
+
+/* ---------- Lapse: headline, dark slate + teal ---------- */
+#lapse { background: radial-gradient(90% 100% at 50% 30%, #EEF7F5 0%, #DAEEEA 55%, #C7E4DE 100%) }
+#lapse .glow { position: absolute; left: 350px; top: 100px; width: 900px; height: 900px; border-radius: 50%; background: #7CC8BE; filter: blur(140px); opacity: .35 }
+#lapse h1 { position: absolute; left: 110px; top: 230px; width: 760px; font: 600 112px/1.02 Clash; color: #EEF3F2; letter-spacing: -1px }
+#lapse h1 em { font-style: normal; color: #4FC2B5 }
+
+/* ---------- BFriend: one big phone, pale yellow ---------- */
+#bfriend { background: radial-gradient(80% 90% at 75% 70%, #F2EFC0 0%, #F8F6DA 60%, #FBFAEB 100%) }
+
+/* ---------- Goodpath: crop, deep purple ---------- */
+#goodpath { background: radial-gradient(90% 100% at 30% 20%, #F3F1FB 0%, #E5E0F5 55%, #D6CFEE 100%) }
+
+/* ---------- Tufts: laptop, Tufts blue ---------- */
+#tufts { background: radial-gradient(90% 100% at 70% 30%, #EFF3FB 0%, #DFE7F7 55%, #CDDAF1 100%) }
+
+/* screenshots without browser chrome (games, renders) */
+.shot { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(40,30,70,.22), 0 0 0 1px rgba(40,30,70,.06) }
+.shot img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
+.glowball { position: absolute; border-radius: 50%; filter: blur(120px) }
+
+/* ---------- Radio Towers: game spread, itch.io blue-teal ---------- */
+#radio-towers { background: radial-gradient(90% 100% at 70% 20%, #EEF4F5 0%, #DCE8EC 55%, #C9DCE2 100%) }
+
+/* ---------- Eat the Metaballs: browser window on black + neon ---------- */
+#eat-the-metaballs { background: radial-gradient(90% 100% at 50% 40%, #FBF3FB 0%, #F2E3F4 55%, #E6D3EC 100%) }
+
+/* ---------- Recursive Raytracing: framed render, dark navy + blue ---------- */
+#recursive-raytracing { background: radial-gradient(90% 100% at 50% 45%, #EFF3FC 0%, #DEE6F8 55%, #CBD7F2 100%) }
+
+/* ---------- This Website: the site itself, in its own palette ---------- */
+#portfolio-website { background: radial-gradient(90% 100% at 75% 25%, #F8F2F2 0%, #F1E6E7 55%, #E7D6DA 100%) }
+</style></head><body>
+
+<section id="orchestrator">
+  <div class="win w-back"><div class="bar"><i></i><i></i><i></i></div><img src="images/Orchestrator/Pipeline.png"></div>
+  <div class="win w-mid"><div class="bar"><i></i><i></i><i></i></div><img src="images/Orchestrator/Importo.png"></div>
+  <div class="win w-front"><div class="bar"><i></i><i></i><i></i></div><img src="images/Orchestrator/Dashboard.webp"></div>
+</section>
+
+<section id="lapse">
+  <div class="glow"></div>
+  <!-- the flow: notices → explains → asks before acting -->
+  <div class="phone" style="width: 330px; aspect-ratio: 393/852; left: 250px; top: 205px; transform: rotate(-4deg)">
+    <div class="s"><img src="images/Lapse/01-notification.webp"></div>
+  </div>
+  <div class="phone" style="width: 330px; aspect-ratio: 393/852; left: 1020px; top: 205px; transform: rotate(4deg)">
+    <div class="s"><img src="images/Lapse/08-confirm-cancel.webp"></div>
+  </div>
+  <div class="phone" style="width: 370px; aspect-ratio: 393/852; left: 615px; top: 120px; z-index: 1">
+    <div class="s"><img src="images/Lapse/03-usage.webp"></div>
+  </div>
+</section>
+
+<section id="bfriend">
+  <div class="word" style="left: 110px; top: 110px; color: #4B36C9">BFriend</div>
+  <div class="phone" style="width: 540px; aspect-ratio: 393/852; left: 900px; top: 140px; transform: rotate(4deg)">
+    <div class="s"><img src="images/BFriend/Home Screen.webp"></div>
+  </div>
+  <div class="phone" style="width: 400px; aspect-ratio: 393/852; left: 470px; top: 330px; transform: rotate(-7deg)">
+    <div class="s"><img src="images/BFriend/Group Chat w Keyboard.png"></div>
+  </div>
+</section>
+
+<section id="goodpath">
+  <div class="win w-back"><div class="bar"><i></i><i></i><i></i><span>goodpath.com</span></div><img src="images/goodpath/Refresh-2.png" style="object-position: center 75%"></div>
+  <div class="win w-mid"><div class="bar"><i></i><i></i><i></i><span>goodpath.com</span></div><img src="images/goodpath/Refresh-3.webp"></div>
+  <div class="win w-front"><div class="bar"><i></i><i></i><i></i><span>goodpath.com</span></div><img src="images/goodpath/Refresh-1.png"></div>
+</section>
+
+<section id="tufts">
+  <div class="laptop" style="left: 200px; top: 120px; width: 1200px">
+    <div class="lid"><div class="screen"><img src="images/ux/remodel5.png"></div></div><div class="base"></div>
+  </div>
+</section>
+
+<section id="radio-towers">
+  <div class="shot" style="left: 610px; top: 70px; width: 860px; transform: rotate(3deg)"><img src="images/radioTowers/radio6.webp"></div>
+  <div class="shot" style="left: 360px; top: 230px; width: 900px; transform: rotate(-2deg)"><img src="images/radioTowers/radio4.webp"></div>
+  <div class="shot" style="left: 110px; top: 420px; width: 920px"><img src="images/radioTowers/radio1.webp"></div>
+</section>
+
+<section id="eat-the-metaballs">
+  <div class="glowball" style="left: 150px; top: 380px; width: 700px; height: 700px; background: #F0A6EA; opacity: .45"></div>
+  <div class="glowball" style="left: 850px; top: -150px; width: 700px; height: 700px; background: #9EE8E6; opacity: .40"></div>
+  <div class="win" style="left: 490px; top: 175px; width: 620px">
+    <div class="bar"><i></i><i></i><i></i><span>ggiann02.github.io/EatTheMetaball</span></div>
+    <img src="images/metaball-cover.webp" style="aspect-ratio: 1422/1402">
+  </div>
+</section>
+
+<section id="recursive-raytracing">
+  <div class="glowball" style="left: 450px; top: 150px; width: 700px; height: 700px; background: #9DB7F5; opacity: .45"></div>
+  <div class="shot" style="left: 470px; top: 160px; width: 660px; border-radius: 22px"><img src="images/raytracing-cover.png" style="aspect-ratio: 927/955"></div>
+</section>
+
+<section id="portfolio-website">
+  <div class="glowball" style="left: 80px; top: 420px; width: 700px; height: 700px; background: #DAB9B9; opacity: .55"></div>
+  <div class="glowball" style="left: 900px; top: -200px; width: 700px; height: 700px; background: #C7B3D6; opacity: .50"></div>
+  <div class="win w-back"><div class="bar"><i></i><i></i><i></i><span>giorgiagiannico.com/projects/lapse</span></div><img src="images/site/lapse-walkthrough.jpg"></div>
+  <div class="win w-mid"><div class="bar"><i></i><i></i><i></i><span>giorgiagiannico.com/projects</span></div><img src="images/site/projects.jpg"></div>
+  <div class="win w-front"><div class="bar"><i></i><i></i><i></i><span>giorgiagiannico.com</span></div><img src="images/site/home.jpg"></div>
+</section>
+
+<script>
+  // size every .crop: show rectangle (x,y,cw,ch) of an image data-w px wide, scaled to the box width
+  for (const el of document.querySelectorAll(".crop")) {
+    const d = el.dataset, box = parseFloat(el.style.width), s = box / d.cw
+    el.style.height = d.ch * s + "px"
+    const img = new Image()
+    img.src = d.src
+    Object.assign(img.style, { width: d.w * s + "px", left: -d.x * s + "px", top: -d.y * s + "px" })
+    el.appendChild(img)
+  }
+  const id = new URLSearchParams(location.search).get("id")
+  document.getElementById(id)?.classList.add("show")
+</script>
+</body></html>

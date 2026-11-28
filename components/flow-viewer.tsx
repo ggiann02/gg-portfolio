@@ -50,6 +50,8 @@ export default function FlowViewer({
 
   return (
     <div
+      // phone screens: heading, steps and phone form one centred block, so the heading lines up with the steps
+      className={phone ? "lg:w-fit lg:mx-auto" : undefined}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(active + 1)
         if (e.key === "ArrowLeft") go(active - 1)
@@ -79,7 +81,12 @@ export default function FlowViewer({
         ))}
       </div>
 
-      <div className="lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10 lg:items-start">
+      <div
+        className={`lg:grid lg:gap-10 lg:items-start ${
+          // phone screens: steps and phone sit side by side as one centred unit
+          phone ? "lg:grid-cols-[18rem_auto] lg:justify-center lg:gap-14" : "lg:grid-cols-[17rem_1fr]"
+        }`}
+      >
         {/* Desktop: vertical step list */}
         <ol className="hidden lg:flex flex-col border-l border-neutral-200">
           {steps.map((s, i) => (
@@ -109,7 +116,7 @@ export default function FlowViewer({
 
         <div>
         {/* Screen */}
-        <div className={phone ? "bg-neutral-100 rounded-xl flex justify-center px-4 py-8 md:py-10" : "overflow-hidden"}>
+        <div className={phone ? "bg-neutral-100 rounded-xl flex justify-center px-4 py-8 md:py-10 lg:w-[380px]" : "overflow-hidden"}>
           <div
             className={`grid cursor-pointer ${phone ? "w-full max-w-[260px] rounded-[2rem] overflow-hidden shadow-lg" : ""}`}
             onClick={() => go(active + 1)}

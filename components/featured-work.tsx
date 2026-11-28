@@ -14,6 +14,7 @@ export default function FeaturedWork() {
   // Featured projects, shown in this order
   const featuredIds = [
     "orchestrator",
+    "lapse",
     "bfriend",
     "goodpath-refresh",
     "ulam00",

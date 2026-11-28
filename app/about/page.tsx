@@ -1,12 +1,6 @@
-import { Martian_Mono } from "next/font/google"
 import Image from "next/image"
 import { Github, Mail } from "lucide-react"
 import { site } from "@/lib/site"
-
-const martianMono = Martian_Mono({
-  variable: "--font-martian-mono",
-  subsets: ["latin"],
-})
 
 export default function AboutPage() {
   return (
@@ -29,7 +23,7 @@ export default function AboutPage() {
           {/* Description Section */}
           <div className="order-1 lg:order-2 space-y-8">
             <div>
-              <h1 className={`${martianMono.className} text-4xl lg:text-5xl font-bold text-neutral-900 mb-6`}>
+              <h1 className={`font-display text-4xl lg:text-5xl font-bold text-neutral-900 mb-6`}>
                 About Me
               </h1>
               <div className="space-y-6 text-neutral-700 leading-relaxed">
@@ -92,7 +86,7 @@ export default function AboutPage() {
 
             {/* Skills Section */}
             <div>
-              <h2 className={`${martianMono.className} text-2xl font-semibold text-neutral-900 mb-4`}>
+              <h2 className={`font-display text-2xl font-semibold text-neutral-900 mb-4`}>
                 Skills & Expertise
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

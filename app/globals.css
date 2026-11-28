@@ -114,8 +114,17 @@
   --color-dusty-pink: #F3ECEC;
   --color-accent-pink: #DAB9B9;
   --color-dark-purple: #25203A;
-  --font-martian-mono: var(--font-martian-mono);
-  --font-ibm-plex-sans: var(--font-ibm-plex-sans);
+  /*
+   * FONTS
+   * Headings: Clash Display (display font, from /public/fonts)
+   * Reading text: IBM Plex Sans (loaded in app/layout.tsx)
+   * `font-martian` / `--font-martian-mono` are older names that now mean the heading font.
+   */
+  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+  --font-martian: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+  --font-martian-mono: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+  --font-ibm: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -170,8 +179,18 @@
   font-style: normal;
 }
 
+/* Always available, even where used directly in inline styles */
+:root {
+  --font-martian-mono: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Reading text in IBM Plex Sans; headings in Clash Display */
 body {
-  font-family: 'Clash Display', sans-serif;
+  font-family: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Clash Display", ui-sans-serif, system-ui, sans-serif;
 }
 
 h1, h2 {
